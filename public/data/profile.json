@@ -41,19 +41,20 @@
     "researchgate": "https://www.researchgate.net/profile/Hirak-Mondal-2"
   },
   "scholarStats": {
-    "totalCitations": 106,
+    "totalCitations": 148,
     "citationsSince2021": 88,
-    "hIndex": 4,
+    "hIndex": 5,
     "hIndexSince2021": 3,
-    "i10Index": 3,
+    "i10Index": 2,
     "i10IndexSince2021": 2,
-    "lastUpdated": "2026-05-22"
+    "lastUpdated": "2026-12-17",
+    "publications": 27
   },
   "stats": {
-    "publications": 22,
-    "citations": 106,
-    "hIndex": 4,
-    "i10Index": 3
+    "publications": 27,
+    "citations": 148,
+    "hIndex": 5,
+    "i10Index": 2
   },
   "skills": {
     "languages": [
