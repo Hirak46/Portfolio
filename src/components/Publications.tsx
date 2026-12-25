@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { FileText, ExternalLink, Quote } from "lucide-react";
+import { FileText, ExternalLink, Quote, Clock } from "lucide-react";
 import publications from "@/data/publications.json";
+import profileData from "@/data/profile.json";
 import SectionTitle from "./SectionTitle";
 
 export default function Publications() {
@@ -176,6 +177,57 @@ export default function Publications() {
             No publications found matching the selected filters.
           </motion.div>
         )}
+
+        {/* Manuscripts Under Review */}
+        {profileData.manuscriptsUnderReview &&
+          profileData.manuscriptsUnderReview.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="glass rounded-2xl p-6 sm:p-8 mt-12"
+            >
+              <h3 className="text-2xl font-bold mb-6 flex items-center gap-3 text-gray-900 dark:text-white">
+                <Clock className="w-6 h-6 text-primary-400" />
+                {`Manuscripts Under Review (${profileData.manuscriptsUnderReview.length})`}
+              </h3>
+              <div className="space-y-5">
+                {(["journal", "conference"] as const).map((kind) => {
+                  const items = profileData.manuscriptsUnderReview.filter(
+                    (m) => m.kind === kind,
+                  );
+                  if (items.length === 0) return null;
+                  return (
+                    <div key={kind}>
+                      <p className="text-sm font-semibold text-primary-400 mb-3">
+                        {kind === "journal"
+                          ? "Journal Manuscripts"
+                          : "Conference Manuscripts"}
+                      </p>
+                      <ul className="space-y-4">
+                        {items.map((m) => (
+                          <li
+                            key={m.title}
+                            className="border-l-2 border-primary-500/30 pl-4"
+                          >
+                            <p className="font-semibold text-gray-900 dark:text-white">
+                              {m.title}
+                            </p>
+                            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                              {m.authors.join(", ")}
+                            </p>
+                            <p className="text-sm text-gray-500 mt-1">
+                              {m.venue} · Under Review
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
       </div>
     </section>
   );

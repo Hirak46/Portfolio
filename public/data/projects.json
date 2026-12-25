@@ -2,13 +2,13 @@
   {
     "id": "1",
     "title": "Face Mask Detection",
-    "description": "A computer vision project using deep learning to detect whether people are wearing face masks in images and videos. Uses CNN models trained on custom datasets.",
+    "description": "Computer-vision system that identifies whether a person in an image or video is wearing a face mask.",
     "technologies": [
       "Python",
       "OpenCV",
       "TensorFlow",
-      "PyTorch",
-      "scikit-learn"
+      "scikit-learn",
+      "PyTorch"
     ],
     "github": "https://github.com/Hirak46/Face_mask_Detction",
     "demo": null,
@@ -19,12 +19,12 @@
   {
     "id": "2",
     "title": "Chat Application",
-    "description": "A real-time chat application enabling users to communicate over the internet with features like text messaging, file sharing, and group chats.",
+    "description": "Real-time chat application with text messaging, file sharing, and voice/video calling features.",
     "technologies": [
       "HTML",
       "CSS",
-      "JavaScript",
       "Node.js",
+      "JavaScript",
       "PHP",
       "MySQL"
     ],
@@ -37,12 +37,11 @@
   {
     "id": "3",
     "title": "Banking Management System",
-    "description": "A comprehensive software application for banks to manage operations including customer accounts, transactions, loans, and financial activities efficiently.",
+    "description": "Software for managing bank operations: customer accounts, transactions, loans, and financial activities.",
     "technologies": [
       "C#.NET",
       "SQL",
-      "XML",
-      "Windows Forms"
+      "XML"
     ],
     "github": "https://github.com/Hirak46/Bank-Management-System",
     "demo": null,
@@ -53,11 +52,9 @@
   {
     "id": "4",
     "title": "Tic-Tac-Toe Game",
-    "description": "A classic implementation of the Tic-Tac-Toe game where two players take turns marking spaces in a 3×3 grid. Features AI opponent and multiplayer mode.",
+    "description": "Two-player game where players alternate marking a 3×3 grid; the first to align three symbols wins.",
     "technologies": [
-      "Java",
-      "JavaFX",
-      "Swing"
+      "Java"
     ],
     "github": "https://github.com/Hirak46/Tik-Tac-Toe",
     "demo": null,
@@ -68,12 +65,10 @@
   {
     "id": "5",
     "title": "Blood Donation App",
-    "description": "A mobile application connecting blood donors with blood banks and individuals in need. Features donor registration, donation history tracking, and location-based notifications.",
+    "description": "Mobile app connecting blood donors with blood banks and individuals in need, with donor registration and history tracking.",
     "technologies": [
       "Java",
-      "Android SDK",
-      "SQL",
-      "Firebase"
+      "SQL"
     ],
     "github": "https://github.com/Hirak46/Blood_Donation_Apps",
     "demo": null,

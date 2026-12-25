@@ -98,36 +98,66 @@ export default function About() {
                     <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
                       {edu.description}
                     </p>
+                    {edu.thesis && edu.thesis.length > 0 && (
+                      <div className="pt-2">
+                        <p className="text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                          Master&apos;s Thesis
+                        </p>
+                        <ul className="space-y-2">
+                          {edu.thesis.map((t) => (
+                            <li
+                              key={t.title}
+                              className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed"
+                            >
+                              <span className="font-medium">{t.title}</span>
+                              <span className="block text-gray-600 dark:text-gray-400">
+                                {t.venue} · {t.status}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               ))}
             </div>
           </div>
 
-          {/* Skills/Tools */}
+          {/* Skills */}
           <div className="glass rounded-2xl p-8">
-            <h3 className="text-2xl font-bold mb-6">Tools & Technologies</h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            <h3 className="text-2xl font-bold mb-6">Skills</h3>
+            <div className="space-y-5">
               {[
-                "Python",
-                "C/C++",
-                "Java",
-                "TensorFlow",
-                "PyTorch",
-                "MySQL",
-                "Node.js",
-                "Git",
-              ].map((skill) => (
-                <motion.div
-                  key={skill}
-                  whileHover={{ scale: 1.08, y: -5 }}
-                  className="p-4 rounded-xl bg-gradient-to-br from-primary-500/10 to-purple-500/10 text-center hover:from-primary-500/20 hover:to-purple-500/20 transition-all border border-primary-500/20 hover:border-primary-500/40"
-                >
-                  <span className="font-medium text-gray-800 dark:text-gray-200">
-                    {skill}
-                  </span>
-                </motion.div>
-              ))}
+                { label: "Programming", items: profileData.skills.programming },
+                { label: "Platforms", items: profileData.skills.platforms },
+                { label: "Tools", items: profileData.skills.tools },
+                {
+                  label: "Document Creation",
+                  items: profileData.skills.documentation,
+                },
+                { label: "Languages", items: profileData.skills.languages },
+                { label: "Soft Skills", items: profileData.skills.soft },
+              ]
+                .filter((group) => group.items && group.items.length > 0)
+                .map((group) => (
+                  <div key={group.label}>
+                    <p className="text-sm font-semibold text-primary-400 mb-2">
+                      {group.label}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.map((skill) => (
+                        <motion.span
+                          key={skill}
+                          whileHover={{ scale: 1.05, y: -2 }}
+                          className="px-3 py-1.5 rounded-lg bg-gradient-to-br from-primary-500/10 to-purple-500/10 border border-primary-500/20 hover:border-primary-500/40 text-sm text-gray-800 dark:text-gray-200 transition-all"
+                        >
+                          {skill}
+                        </motion.span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
             </div>
           </div>
         </motion.div>
