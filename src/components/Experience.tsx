@@ -57,7 +57,9 @@ export default function Experience() {
                   <p className="text-gray-700 dark:text-gray-300 text-sm">
                     {work.description}
                   </p>
-                  <p className="text-sm text-blue-400 mt-2">{work.email}</p>
+                  {work.email && (
+                    <p className="text-sm text-blue-400 mt-2">{work.email}</p>
+                  )}
                 </div>
               ))}
             </motion.div>
@@ -265,6 +267,11 @@ export default function Experience() {
                     <p className="text-gray-600 dark:text-gray-300 text-sm mb-3">
                       {ref.institution}, {ref.location}
                     </p>
+                    {ref.relation && (
+                      <p className="text-gray-700 dark:text-gray-200 text-sm font-medium mb-3">
+                        {ref.relation}
+                      </p>
+                    )}
                     <a
                       href={`mailto:${ref.email}`}
                       className="text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 text-sm"
