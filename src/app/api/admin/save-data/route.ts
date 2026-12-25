@@ -43,14 +43,8 @@ export async function POST(request: NextRequest) {
         await commitToGitHub(
           [
             { path: "src/data/profile.json", content: profileJson },
-            { path: "public/data/profile.json", content: profileJson },
             { path: "src/data/publications.json", content: publicationsJson },
-            {
-              path: "public/data/publications.json",
-              content: publicationsJson,
-            },
             { path: "src/data/projects.json", content: projectsJson },
-            { path: "public/data/projects.json", content: projectsJson },
           ],
           "Update portfolio data via admin panel",
         );

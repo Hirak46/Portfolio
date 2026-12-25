@@ -326,9 +326,7 @@ export async function POST(request: NextRequest) {
       if (isGitHubConfigured()) {
         const files = [
           { path: "src/data/profile.json", content: profileJson },
-          { path: "public/data/profile.json", content: profileJson },
           { path: "src/data/publications.json", content: publicationsJson },
-          { path: "public/data/publications.json", content: publicationsJson },
         ];
         await commitToGitHub(files, "Auto-update from Google Scholar");
       } else {

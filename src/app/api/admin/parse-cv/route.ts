@@ -82,7 +82,6 @@ export async function POST(request: NextRequest) {
       await commitToGitHub(
         [
           { path: "src/data/profile.json", content: profileJson },
-          { path: "public/data/profile.json", content: profileJson },
         ],
         "Update profile from CV upload",
       );

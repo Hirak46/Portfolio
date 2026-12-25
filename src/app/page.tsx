@@ -1,10 +1,10 @@
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import Publications from "@/components/Publications";
-import Projects from "@/components/Projects";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Contact from "@/components/Contact";
+import Navigation from "@/components/layout/Navigation";
+import Hero from "@/components/sections/Hero";
+import Publications from "@/components/sections/Publications";
+import Projects from "@/components/sections/Projects";
+import About from "@/components/sections/About";
+import Experience from "@/components/sections/Experience";
+import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (

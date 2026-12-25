@@ -17,7 +17,7 @@ export async function GET() {
     if (isGitHubConfigured()) {
       // Read from GitHub
       const [publicFiles, cvDirFiles] = await Promise.all([
-        listGitHubFiles("public").catch(() => []),
+        listGitHubFiles("public/images").catch(() => []),
         listGitHubFiles("public/cv").catch(() => []),
       ]);
 
@@ -34,7 +34,7 @@ export async function GET() {
         .map((f) => ({ name: f.name, path: f.path, size: f.size }));
     } else {
       // Read from local filesystem
-      const publicDir = path.join(process.cwd(), "public");
+      const publicDir = path.join(process.cwd(), "public", "images");
       const cvDir = path.join(process.cwd(), "public", "cv");
 
       if (existsSync(publicDir)) {
@@ -47,7 +47,7 @@ export async function GET() {
           )
           .map((f) => ({
             name: f.name,
-            path: `public/${f.name}`,
+            path: `public/images/${f.name}`,
             size: 0,
           }));
       }

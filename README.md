@@ -1,156 +1,94 @@
-﻿# 🎓 Academic Portfolio — Hirak Mondal
+﻿# Academic Portfolio — Hirak Mondal
 
-> A modern, responsive academic portfolio built with Next.js 14, TypeScript, Tailwind CSS & Framer Motion.  
-> Deployed on **Vercel** with AI-powered admin panel and Google Scholar integration.
+A responsive academic portfolio built with Next.js, TypeScript, Tailwind CSS and Framer Motion, deployed on Vercel, with an admin panel for editing content.
 
-**Live**: [hirak.vercel.app](https://hirak.vercel.app)
-
----
-
-## Quick Start
-
-```powershell
-# Install dependencies
-npm install
-
-# Start dev server
-npm run dev
-
-# Build for production
-npm run build
-```
+**Live:** [hirak.vercel.app](https://hirak.vercel.app) · **Admin:** [hirak.vercel.app/admin](https://hirak.vercel.app/admin)
 
 ---
 
-## Project Structure
+## Where things live
+
+| I want to change… | Look in |
+| --- | --- |
+| My name, bio, education, skills, experience, awards, references, manuscripts under review | `src/data/profile.json` (or the admin panel) |
+| Publications | `src/data/publications.json` |
+| Projects | `src/data/projects.json` |
+| Profile photo and other images | `public/images/` |
+| The downloadable CV | `public/cv/` (the file in use is `cvPath` in `profile.json`) |
+| How a section of the site looks | `src/components/sections/` |
+| The navigation bar | `src/components/layout/Navigation.tsx` |
+| The admin panel | `src/app/admin/` (pages) and `src/app/api/admin/` (server routes) |
+| Google Scholar sync script | `scripts/fetch_scholar.py` (run weekly by `.github/workflows/update-scholar.yml`) |
 
 ```
 src/
 ├── app/
-│   ├── layout.tsx          # Root layout, metadata, theme
-│   ├── page.tsx            # Homepage
-│   ├── globals.css         # Global styles
-│   ├── admin/              # Admin panel pages
-│   └── api/admin/          # API routes (save, get, upload, AI, etc.)
+│   ├── page.tsx              # Home page: puts the sections together in order
+│   ├── layout.tsx            # Root layout, page metadata, theme provider
+│   ├── globals.css           # Global styles
+│   ├── admin/                # Admin panel pages
+│   └── api/admin/            # Admin server routes (load, save, upload, AI, Scholar)
 ├── components/
-│   ├── Hero.tsx            # Landing section with stats
-│   ├── Navigation.tsx      # Top navigation bar
-│   ├── Publications.tsx    # Filterable publications list
-│   ├── Projects.tsx        # Project showcase grid
-│   ├── About.tsx           # Biography, education, skills
-│   ├── Experience.tsx      # Work, awards, memberships
-│   ├── Contact.tsx         # Contact form & social links
-│   ├── AnimatedCounter.tsx # Number animation
-│   ├── SectionTitle.tsx    # Reusable section headers
-│   ├── ThemeToggle.tsx     # Dark/Light toggle
-│   └── animations/         # FadeInWhenVisible, Parallax
-├── contexts/
-│   └── ThemeContext.tsx     # Theme state management
-├── data/
-│   ├── profile.json        # Your info, bio, education, stats
-│   ├── publications.json   # Research publications
-│   └── projects.json       # GitHub projects
-└── lib/
-    └── github.ts           # GitHub API helper (Vercel production saves)
+│   ├── sections/             # One file per section of the public site
+│   │   ├── Hero.tsx          #   Landing section, photo and stats
+│   │   ├── Publications.tsx  #   Publications + manuscripts under review
+│   │   ├── Projects.tsx
+│   │   ├── About.tsx         #   Bio, interests, education, skills
+│   │   ├── Experience.tsx    #   Work, reviewing, awards, memberships, references
+│   │   └── Contact.tsx
+│   ├── layout/
+│   │   └── Navigation.tsx    # Top navigation bar and theme switch
+│   └── ui/                   # Small shared building blocks
+│       ├── SectionTitle.tsx
+│       └── AnimatedCounter.tsx
+├── contexts/ThemeContext.tsx # Dark / light theme state
+├── data/                     # All site content (JSON)
+└── lib/github.ts             # GitHub API helper used by admin saves on Vercel
 
 public/
-├── Hirak.jpg               # Hero profile photo
-├── Abou.jpg                # About section photo
-├── cv/Hirak.pdf            # Downloadable CV
-└── data/                   # Public copy of JSON data
+├── images/                   # Photos (Hirak.png is the hero photo)
+├── cv/                       # Downloadable CV PDF
+└── favicon.svg
 
 scripts/
-├── fetch_scholar.py        # Auto-fetch Google Scholar publications
-└── verify_setup.py         # Project setup verification
+├── fetch_scholar.py          # Fetch Google Scholar stats and publications
+├── verify_setup.py           # Check the project files are in place
+└── requirements.txt          # Python packages for the scripts
 ```
 
 ---
 
-## Customize Your Data
+## Run it locally
 
-Edit JSON files in `src/data/`:
-
-| File                | Content                                                     |
-| ------------------- | ----------------------------------------------------------- |
-| `profile.json`      | Name, title, bio, education, skills, stats, social links    |
-| `publications.json` | Research papers (type: journal / conference / book-chapter) |
-| `projects.json`     | GitHub projects, technologies, descriptions                 |
-
-Add your photos to `public/` and your CV to `public/cv/`.
-
----
-
-## AI Admin Panel
-
-Access at `/admin` → type natural language commands:
-
-```
-"Add publication title: Deep Learning for X, authors: A, B, venue: IEEE, year: 2025"
-"Update TumorGANet citations to 60"
-"Set h-index to 5"
-"Add skill PyTorch"
-"Update bio to ..."
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Preview changes before applying. All saves go through GitHub API on Vercel (triggers auto-redeploy).
+---
+
+## How saving works
+
+The site reads its content from `src/data/*.json` at build time. On Vercel the server can't write files, so the admin panel commits every change to this GitHub repository through the GitHub API, and Vercel redeploys the site automatically (about a minute).
+
+Set these in Vercel → Project → Settings → Environment Variables:
+
+| Variable | Value |
+| --- | --- |
+| `GITHUB_TOKEN` | A GitHub token with write access to this repository's contents |
+| `GITHUB_OWNER` | `Hirak46` |
+| `GITHUB_REPO` | `Portfolio` |
 
 ---
 
-## Deploy to Vercel
+## Google Scholar sync
 
-1. Push to GitHub:
-
-   ```powershell
-   git add .
-   git commit -m "Update portfolio"
-   git push origin main
-   ```
-
-2. Go to [vercel.com](https://vercel.com) → Import your repo → Deploy
-
-3. Set environment variables in Vercel dashboard (Settings → Environment Variables):
-
-   | Variable       | Value                                                                   |
-   | -------------- | ----------------------------------------------------------------------- |
-   | `GITHUB_TOKEN` | Your [GitHub PAT](https://github.com/settings/tokens) with `repo` scope |
-   | `GITHUB_OWNER` | `Hirak46`                                                               |
-   | `GITHUB_REPO`  | `Portfolio`                                                             |
-
-4. Vercel auto-deploys on every push to `main`.
-
----
-
-## Google Scholar Auto-Update
-
-```powershell
-pip install scholarly requests beautifulsoup4
+```bash
+pip install -r scripts/requirements.txt
 python scripts/fetch_scholar.py --scholar-id YOUR_SCHOLAR_ID
 ```
 
 ---
 
-## Tech Stack
-
-| Category   | Technologies                                              |
-| ---------- | --------------------------------------------------------- |
-| Framework  | Next.js 14, React 18, TypeScript                          |
-| Styling    | Tailwind CSS 3.4, Framer Motion 11                        |
-| Deployment | Vercel (auto-deploy from GitHub)                          |
-| Admin      | AI-powered natural language content management            |
-| Data       | GitHub API for production saves, local filesystem for dev |
-
----
-
-## Troubleshooting
-
-| Problem            | Solution                                                 |
-| ------------------ | -------------------------------------------------------- |
-| Port 3000 in use   | `npx kill-port 3000` or use `npm run dev -- -p 3001`     |
-| Build errors       | Delete `node_modules` & `.next`, run `npm install` again |
-| Images not loading | Check file exists in `public/`, path starts with `/`     |
-| Admin not saving   | Verify `GITHUB_TOKEN` env var is set on Vercel           |
-
----
-
-**Author**: Hirak Mondal — M.Sc. CSE, Khulna University  
-**License**: Private/Personal Use
+**Author:** Hirak Mondal · **License:** Private / personal use

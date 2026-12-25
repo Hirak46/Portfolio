@@ -5,7 +5,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { SiGooglescholar, SiOrcid, SiResearchgate } from "react-icons/si";
 import profileData from "@/data/profile.json";
-import SectionTitle from "./SectionTitle";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 export default function Contact() {
   const contactMethods = [

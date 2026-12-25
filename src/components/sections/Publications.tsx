@@ -5,7 +5,7 @@ import { useState } from "react";
 import { FileText, ExternalLink, Quote, Clock } from "lucide-react";
 import publications from "@/data/publications.json";
 import profileData from "@/data/profile.json";
-import SectionTitle from "./SectionTitle";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 export default function Publications() {
   const [filter, setFilter] = useState<

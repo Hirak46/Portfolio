@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { Github, ExternalLink } from 'lucide-react';
 import projects from '@/data/projects.json';
-import SectionTitle from './SectionTitle';
+import SectionTitle from "@/components/ui/SectionTitle";
 
 export default function Projects() {
   return (
