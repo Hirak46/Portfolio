@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { GraduationCap, BookOpen, Download } from "lucide-react";
 import profileData from "@/data/profile.json";
-import SectionTitle from "./SectionTitle";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 export default function About() {
   return (

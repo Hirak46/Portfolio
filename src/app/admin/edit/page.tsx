@@ -496,10 +496,10 @@ function HomeSection({
         </label>
         <input
           type="text"
-          value={data.photo || "/Hirak.jpg"}
+          value={data.photo || "/images/Hirak.png"}
           onChange={(e) => setData({ ...data, photo: e.target.value })}
           className="w-full px-4 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-          placeholder="/Hirak.jpg"
+          placeholder="/images/Hirak.png"
         />
         <p className="text-xs text-gray-500 mt-1">
           Image must be in public/ folder (e.g., /Hirak.jpg)
@@ -656,12 +656,12 @@ function HomeSection({
             {" | "}
             Homepage photo:{" "}
             <code className="bg-blue-200 dark:bg-blue-800 px-1 rounded">
-              {data.photo || "/Hirak.jpg"}
+              {data.photo || "/images/Hirak.png"}
             </code>
             {" | "}
             About photo:{" "}
             <code className="bg-blue-200 dark:bg-blue-800 px-1 rounded">
-              {data.aboutPhoto || "/Abou.jpg"}
+              {data.aboutPhoto || "/images/Abou.jpg"}
             </code>
           </p>
         </div>
@@ -2609,7 +2609,7 @@ function FilesSection({
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
           This photo appears in the Hero section on your homepage. Current:{" "}
           <code className="bg-gray-200 dark:bg-gray-700 px-1 rounded">
-            {data.photo || "/Hirak.jpg"}
+            {data.photo || "/images/Hirak.png"}
           </code>
         </p>
         {data.photo && (
@@ -2638,10 +2638,10 @@ function FilesSection({
           </label>
           <input
             type="text"
-            value={data.photo || "/Hirak.jpg"}
+            value={data.photo || "/images/Hirak.png"}
             onChange={(e) => setData({ ...data, photo: e.target.value })}
             className="flex-1 px-4 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white text-sm"
-            placeholder="Or manually set path: /Hirak.jpg"
+            placeholder="Or manually set path: /images/Hirak.png"
           />
         </div>
       </div>
@@ -2655,13 +2655,13 @@ function FilesSection({
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
           This photo appears in the About Me section. Current:{" "}
           <code className="bg-gray-200 dark:bg-gray-700 px-1 rounded">
-            {data.aboutPhoto || "/Abou.jpg"}
+            {data.aboutPhoto || "/images/Abou.jpg"}
           </code>
         </p>
-        {(data.aboutPhoto || "/Abou.jpg") && (
+        {(data.aboutPhoto || "/images/Abou.jpg") && (
           <div className="mb-4">
             <img
-              src={data.aboutPhoto || "/Abou.jpg"}
+              src={data.aboutPhoto || "/images/Abou.jpg"}
               alt="About photo preview"
               className="w-32 h-32 object-cover rounded-lg border"
               onError={(e) => {
@@ -2684,10 +2684,10 @@ function FilesSection({
           </label>
           <input
             type="text"
-            value={data.aboutPhoto || "/Abou.jpg"}
+            value={data.aboutPhoto || "/images/Abou.jpg"}
             onChange={(e) => setData({ ...data, aboutPhoto: e.target.value })}
             className="flex-1 px-4 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white text-sm"
-            placeholder="Or manually set path: /Abou.jpg"
+            placeholder="Or manually set path: /images/Abou.jpg"
           />
         </div>
       </div>
@@ -2798,7 +2798,7 @@ function FilesSection({
                 className="relative group border rounded-lg overflow-hidden"
               >
                 <img
-                  src={`/${photo.name}`}
+                  src={`/images/${photo.name}`}
                   alt={photo.name}
                   className="w-full h-32 object-cover"
                   onError={(e) => {
@@ -2809,7 +2809,7 @@ function FilesSection({
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                   <button
                     onClick={() =>
-                      setData({ ...data, photo: `/${photo.name}` })
+                      setData({ ...data, photo: `/images/${photo.name}` })
                     }
                     className="text-xs bg-blue-500 text-white px-2 py-1 rounded"
                     title="Set as Homepage photo"
@@ -2818,7 +2818,7 @@ function FilesSection({
                   </button>
                   <button
                     onClick={() =>
-                      setData({ ...data, aboutPhoto: `/${photo.name}` })
+                      setData({ ...data, aboutPhoto: `/images/${photo.name}` })
                     }
                     className="text-xs bg-purple-500 text-white px-2 py-1 rounded"
                     title="Set as About photo"

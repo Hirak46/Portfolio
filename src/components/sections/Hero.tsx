@@ -5,7 +5,7 @@ import Image from "next/image";
 import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from "react-icons/fa";
 import { SiGooglescholar, SiOrcid, SiResearchgate } from "react-icons/si";
 import profileData from "@/data/profile.json";
-import AnimatedCounter from "./AnimatedCounter";
+import AnimatedCounter from "@/components/ui/AnimatedCounter";
 
 export default function Hero() {
   const socialIcons = [

@@ -67,8 +67,9 @@ def main():
     # Check components
     print("\n🧩 Checking components...")
     components = [
-        "Hero.tsx", "Publications.tsx", "Projects.tsx", 
-        "About.tsx", "Contact.tsx", "Navigation.tsx", "ThemeToggle.tsx"
+        "sections/Hero.tsx", "sections/Publications.tsx", "sections/Projects.tsx",
+        "sections/About.tsx", "sections/Experience.tsx", "sections/Contact.tsx",
+        "layout/Navigation.tsx",
     ]
     
     for component in components:
@@ -78,9 +79,9 @@ def main():
     
     # Check for profile photo
     print("\n📸 Checking assets...")
-    profile_photo = project_root / "public" / "profile.jpg"
+    profile_photo = project_root / "public" / "images" / "Hirak.png"
     if not profile_photo.exists():
-        print("⚠ Profile photo missing - add your photo as public/profile.jpg")
+        print("⚠ Profile photo missing - add your photo under public/images/")
         print("  (This is optional but recommended)")
     else:
         print("✓ Profile photo exists")

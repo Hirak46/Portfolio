@@ -59,14 +59,14 @@ export async function POST(request: NextRequest) {
 
     switch (category) {
       case "photo-home":
-        targetDir = "public";
+        targetDir = "public/images";
         allowedTypes = ALLOWED_TYPES.image;
         // Keep original extension
         const homeExt = getExtension(file.name);
         fileName = customName || `Hirak${homeExt}`;
         break;
       case "photo-about":
-        targetDir = "public";
+        targetDir = "public/images";
         allowedTypes = ALLOWED_TYPES.image;
         const aboutExt = getExtension(file.name);
         fileName = customName || `Abou${aboutExt}`;
@@ -133,7 +133,7 @@ export async function POST(request: NextRequest) {
     if (category === "cv") {
       publicPath = `/cv/${fileName}`;
     } else {
-      publicPath = `/${fileName}`;
+      publicPath = `/images/${fileName}`;
     }
 
     return NextResponse.json(

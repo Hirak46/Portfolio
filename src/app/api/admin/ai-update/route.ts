@@ -863,20 +863,17 @@ async function processAIInstruction(
         // On Vercel: commit to GitHub -> triggers auto-redeploy
         const filesToCommit: Array<{ path: string; content: string }> = [
           { path: "src/data/profile.json", content: profileJson },
-          { path: "public/data/profile.json", content: profileJson },
         ];
 
         if (uniqueFiles.includes("publications.json")) {
           filesToCommit.push(
             { path: "src/data/publications.json", content: pubsJson },
-            { path: "public/data/publications.json", content: pubsJson },
           );
         }
 
         if (uniqueFiles.includes("projects.json")) {
           filesToCommit.push(
             { path: "src/data/projects.json", content: projsJson },
-            { path: "public/data/projects.json", content: projsJson },
           );
         }
 
