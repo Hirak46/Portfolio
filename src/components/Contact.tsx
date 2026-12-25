@@ -18,7 +18,7 @@ export default function Contact() {
     {
       icon: MapPin,
       label: "Location",
-      value: "University Campus, City, Country",
+      value: profileData.location,
       href: null,
     },
     {
